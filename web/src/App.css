@@ -1,0 +1,60 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: #0f172a; 
+}
+
+
+.mainContainer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: 'Outfit', sans-serif;
+}
+
+
+.appHeader {
+  padding: 2rem 1rem;
+  text-align: center;
+  background: linear-gradient(to bottom, #1e293b, #0f172a);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.appHeader h1 {
+  
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin: 0;
+  font-size: 3rem; 
+  font-weight: 800;
+  letter-spacing: -1.5px; 
+  
+  
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.contentArea {
+  flex: 1; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.appFooter {
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #64748b;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: #0f172a;
+}
+
+.appFooter p {
+  margin: 0;
+}
