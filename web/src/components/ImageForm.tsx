@@ -1,12 +1,15 @@
-import React, {useState, useEffect, type ChangeEvent} from "react";
-import api from '../lib/axios.ts'
-import './ImageForm.css'
+import React, { useState, useEffect, type ChangeEvent } from "react";
+import api from "../lib/axios.ts";
+import "./ImageForm.css";
+import placeholderImage from "../assets/image.png";
+import toast from "react-hot-toast";
 
 const ImageForm = () => {
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [ocrText, setOcrText] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (event: React.SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -15,32 +18,32 @@ const ImageForm = () => {
     const target = event.currentTarget;
     const formData = new FormData(target);
 
-    if(selectedImage){
-      formData.append('image', selectedImage);
+    if (selectedImage) {
+      formData.append("image", selectedImage);
     }
-    
+
     try {
-      const response = await api.post(
-        '/upload',
-        formData, {
+      const response = await api.post("/upload", formData, {
         headers: {
-          'Content-Type' : 'multipart/form-data',
-        }
+          "Content-Type": "multipart/form-data",
+        },
       });
       setOcrText(response.data.text);
-    } catch (error) {
-      console.error(error);
+    } catch (e) {
+      setError("Something went wrong. Please try again.");
+      toast.error("Something went wrong. Please try again.");
+      console.error(e);
     } finally {
       setLoading(false);
     }
-  }
+  };
 
-  const handleChange = (event: ChangeEvent<HTMLInputElement>) =>{
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
       setSelectedImage(file);
     }
-  }
+  };
 
   useEffect(() => {
     if (!selectedImage) {
@@ -58,30 +61,30 @@ const ImageForm = () => {
   return (
     <div className="submitContainer">
       <section className="submitSection">
-        <form onSubmit={handleSubmit} encType="multipart/form-data" className="imageForm">
-            <input 
-                type="file"
-                accept="image/*"
-                onChange={handleChange}
-            />
-            <button type="submit" disabled={loading}>
-              {loading ? "Processing..." : "Extract Text"}  
-            </button>
+        <form
+          onSubmit={handleSubmit}
+          encType="multipart/form-data"
+          className="imageForm"
+        >
+          <input type="file" accept="image/*" onChange={handleChange} />
+          <button type="submit" disabled={loading || !selectedImage}>
+            {loading ? "Processing..." : "Extract Text"}
+          </button>
         </form>
 
-        <img 
-          src={previewUrl || '../../assets/image.png'} 
-          alt="Selected upload" 
-          style={{ maxWidth: '300px', borderRadius: '8px' }} 
+        <img
+          src={previewUrl || placeholderImage}
+          alt="Selected upload"
+          style={{ maxWidth: "300px", borderRadius: "8px" }}
           className="imagePreview"
         />
       </section>
 
-      <div className="textArea">
-        {ocrText || "Submit image..."}
+      <div className="textArea" style={{ whiteSpace: "pre-wrap" }}>
+        {ocrText || error || "Submit image..."}
       </div>
     </div>
   );
 };
 
-export default ImageForm 
+export default ImageForm;

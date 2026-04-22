@@ -1,0 +1,22 @@
+{
+  "name": "kobo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "npm install --prefix api && npm install --prefix web && npm run build --prefix web",
+    "start": "npm run start --prefix api"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vojam1/Kobo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/vojam1/Kobo/issues"
+  },
+  "homepage": "https://github.com/vojam1/Kobo#readme"
+}
