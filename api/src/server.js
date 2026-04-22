@@ -4,6 +4,7 @@ import cors from "cors";
 import { processImage } from "./controllers/imageController.js";
 import multer from "multer";
 import path from "path";
+import rateLimiter from "./middleware/ratelimiter.js";
 
 const storage = multer.memoryStorage();
 const upload = multer({ storage: storage });
@@ -24,6 +25,7 @@ if (process.env.NODE_ENV !== "production") {
 }
 
 app.use(express.json());
+app.use(rateLimiter);
 
 app.post("/api/upload", upload.single("image"), processImage);
 

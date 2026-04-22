@@ -3,6 +3,7 @@ import api from "../lib/axios.ts";
 import "./ImageForm.css";
 import placeholderImage from "../assets/image.png";
 import toast from "react-hot-toast";
+import { AxiosError } from "axios";
 
 const ImageForm = () => {
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
@@ -30,8 +31,16 @@ const ImageForm = () => {
       });
       setOcrText(response.data.text);
     } catch (e) {
-      setError("Something went wrong. Please try again.");
-      toast.error("Something went wrong. Please try again.");
+      const err = e as AxiosError;
+      const status = err.response?.status;
+
+      if (status === 429) {
+        setError("Rate limit reached. Please wait.");
+        toast.error("Rate limit reached. Please wait.");
+      } else {
+        setError("Something went wrong. Please try again.");
+        toast.error("Something went wrong. Please try again.");
+      }
       console.error(e);
     } finally {
       setLoading(false);
